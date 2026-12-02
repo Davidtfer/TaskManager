@@ -135,6 +135,8 @@ con npm y verifica la sintaxis de JavaScript antes de finalizar la ejecución.
 
 ## Autor
 
+Integración continua: configuración de Travis CI para validar automáticamente el backend y construir la imagen Docker.
+
 David Trujillo
 
 Proyecto académico de Integración de Software.
