@@ -140,3 +140,4 @@ David Trujillo
 Proyecto académico de Integración de Software.
 
 Politécnico Grancolombiano.
+Integración continua configurada con Travis CI.
