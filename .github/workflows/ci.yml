@@ -1,0 +1,36 @@
+
+name: TaskManager CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar codigo
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Instalar dependencias
+        run: npm ci --prefix backend
+
+      - name: Verificar sintaxis
+        run: node --check backend/server.js
+
+      - name: Verificar dependencias
+        run: npm ls --depth=0 --prefix backend
+
+      - name: Construir imagen Docker
+        run: docker build -t taskmanager-backend:${{ github.run_number }} ./backend
